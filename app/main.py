@@ -34,7 +34,7 @@ def create_item(payload: ItemCreate, repository: Repository) -> dict:
 
 
 @app.get("/items/search", response_model=list[ItemRead])
-def search_items(q: str = Query(min_length=1, max_length=100), repository: Repository = Depends(get_repository)) -> list[dict]:
+def search_items(repository: Repository, q: str = Query(min_length=1, max_length=100)) -> list[dict]:
     return repository.search(q)
 
 
