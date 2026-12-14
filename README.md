@@ -1,4 +1,4 @@
-# Secure Items API (Lab 7)
+﻿# Secure Items API (Lab 7)
 
 FastAPI CRUD service for `items`, based on the Lab 4 requirements. The project includes a typed httpx client, isolated pytest storage, three security gates, and Kubernetes manifests.
 
@@ -84,7 +84,7 @@ In another terminal:
 curl http://127.0.0.1:8080/health
 curl -X POST http://127.0.0.1:8080/items \\
   -H 'Content-Type: application/json' \\
-  -H 'X-API-Token: replace-this-before-deploy' \\
+  -H 'X-API-Token: <YOUR_API_TOKEN>' \\
   -d '{"name":"Keyboard","description":"Mechanical keyboard","price":79.9}'
 ```
 
@@ -100,3 +100,4 @@ git push -u origin main
 ```
 
 The local commit history documents the intentionally vulnerable state and its remediation. GitHub Actions is provided in `.github/workflows/security.yml` as requested; if GitFlic CI does not execute GitHub Actions workflows, run the equivalent `make security` gates locally or translate the commands into a GitFlic CI pipeline.
+
