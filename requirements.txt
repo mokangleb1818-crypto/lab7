@@ -6,5 +6,3 @@ pytest==8.3.5
 bandit==1.8.3
 pip-audit==2.8.0
 
-# Intentionally vulnerable dependency for the Lab 7 SCA demonstration.
-requests==2.19.1
