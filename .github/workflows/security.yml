@@ -1,13 +1,30 @@
-name: Security gates
+
+name: DevSecOps Security Pipeline
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  tests:
+    name: Tests - Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -v
+
   sast:
     name: SAST - Bandit
     runs-on: ubuntu-latest
@@ -15,11 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install Bandit
         run: python -m pip install bandit==1.8.3
       - name: Run SAST gate
-        run: bandit -r src -ll
+        run: bandit -r app src -ll
 
   sca:
     name: SCA - pip-audit
@@ -28,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install pip-audit
         run: python -m pip install pip-audit==2.8.0
       - name: Run dependency audit gate
@@ -39,6 +56,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run secrets gate against the checked-out tree
+      - name: Run secrets gate against the current source tree
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --redact --no-banner --exit-code 1
