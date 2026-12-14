@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: items-api-config
+data:
+  DATABASE_PATH: "/data/items.db"
+  LOG_LEVEL: "info"
